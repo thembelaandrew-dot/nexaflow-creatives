@@ -10,7 +10,7 @@ const ai = new GoogleGenAI({
 });
 
 // Generate Campaign Strategy & Text
-app.post('/api/generate-campaign', async (req, res) => {
+const generateCampaignHandler = async (req: any, res: any) => {
   try {
     const { name, product, offer, audience, objective, platforms, brandMemory } = req.body;
 
@@ -91,10 +91,15 @@ app.post('/api/generate-campaign', async (req, res) => {
     console.error('Campaign Gen Error:', error);
     res.status(500).json({ error: error.message });
   }
-});
+};
+
+app.post('/api/generate-campaign', generateCampaignHandler);
+app.post('/generate-campaign', generateCampaignHandler);
+app.post('/.netlify/functions/api/generate-campaign', generateCampaignHandler);
+app.post('/.netlify/functions/api/api/generate-campaign', generateCampaignHandler);
 
 // Generate Individual Ad Images
-app.post('/api/generate-image', async (req, res) => {
+const generateImageHandler = async (req: any, res: any) => {
   try {
     const { prompt, aspectRatio } = req.body;
     let aspect = aspectRatio || '1:1';
@@ -115,6 +120,11 @@ app.post('/api/generate-image', async (req, res) => {
     console.error('Image Gen Error:', error);
     res.status(500).json({ error: error.message });
   }
-});
+};
+
+app.post('/api/generate-image', generateImageHandler);
+app.post('/generate-image', generateImageHandler);
+app.post('/.netlify/functions/api/generate-image', generateImageHandler);
+app.post('/.netlify/functions/api/api/generate-image', generateImageHandler);
 
 export const handler = serverless(app);
